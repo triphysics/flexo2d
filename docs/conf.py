@@ -18,6 +18,7 @@ Build it with::
 from __future__ import annotations
 
 import os
+import re
 import sys
 from datetime import date
 
@@ -120,20 +121,21 @@ if html_theme == "breeze":
         "header_start": ["header-brand.html"],
         "header_end": ["search-button.html", "theme-switcher.html"],
         "sidebar_primary": ["sidebar-nav.html"],
-        "sidebar_secondary": ["sidebar-toc.html"],
+        "sidebar_secondary": ["sidebar-toc.html", "repo-stats.html",
+                              "edit-this-page.html"],
         "article_header": ["breadcrumbs.html"],
         "article_footer": ["related-pages.html"],
         "footer": ["footer-copyright.html"],
     }
-    # Three of the theme's defaults are left out above because each needs a
-    # GitHub repository and this one has no remote yet. When it is published,
-    # add them back:
-    #
-    #   header_start      ... "version-switcher.html"
-    #   sidebar_secondary ... "repo-stats.html", "edit-this-page.html"
-    #
-    # and set ``html_context`` with the repository, branch and doc path.
-    # Enabling them before the repository exists renders links that 404.
+    # "version-switcher.html" is left out: there is one version to show.
+
+# Where the pages live, for the repository and "Edit this page" links.
+html_context = {
+    "github_user": "triphysics",
+    "github_repo": "flexo2d",
+    "github_version": "main",
+    "doc_path": "docs",
+}
 
 html_title = f"flexo2d {version}"
 html_static_path = ["_static"]
@@ -143,25 +145,18 @@ html_favicon = "_static/logo-dark.svg"
 
 exclude_patterns = ["_build", "Thumbs.db", ".DS_Store"]
 
-# -- warnings --------------------------------------------------------------
-# ``README.md`` and ``TODO.md`` live beside the source directory rather than
-# inside it, so MyST cannot resolve a link to them as a document and emits
-# myst.xref_missing. Three ways out were available: move the Sphinx source
-# directory to the repository root, which means excluding the package, the
-# tests and every MANIFEST.md under examples/ and brings its own warnings;
-# rewrite the links as absolute URLs, which breaks them for the many people
-# who read these pages on GitHub instead; or suppress the class.
-#
-# The class is suppressed, because the thing it would otherwise protect is
-# already covered, and covered better:
-# ``tests/test_docs.py::test_every_local_link_resolves`` checks every local
-# link in every prose page -- the file *and* the anchor, against the real
-# headings -- which MyST does not do for a target outside the source tree.
-# It has already caught two broken links that this build did not.
-#
-# Nothing else is suppressed, so ``fail_on_warning`` in .readthedocs.yaml
-# still means what it says for every other warning class.
-suppress_warnings = ["myst.xref_missing"]
+# -- links out of docs/ ----------------------------------------------------
+# ``README.md`` and ``TODO.md`` live beside the source directory, so they are
+# not pages of this site and MyST drops a link to them, leaving plain text.
+# The Markdown keeps the relative link, which is what works on GitHub and what
+# ``tests/test_docs.py::test_every_local_link_resolves`` checks; the build
+# points it at the file on GitHub instead. No warning class is suppressed.
+_OUTSIDE = re.compile(r"\]\(\.\./((?:README|TODO)\.md(?:#[^)\s]*)?)\)")
+_BLOB = "https://github.com/triphysics/flexo2d/blob/main/"
+
+
+def _link_to_github(app, docname, source):
+    source[0] = _OUTSIDE.sub(rf"]({_BLOB}\1)", source[0])
 
 
 # -- the fallback must never be silent -------------------------------------
@@ -171,6 +166,7 @@ suppress_warnings = ["myst.xref_missing"]
 # a safety net; one that does not is a way to ship the wrong thing. With
 # ``-W`` (which .readthedocs.yaml sets) this warning fails the build.
 def setup(app):
+    app.connect("source-read", _link_to_github)
     if _theme_fallback is not None:     # pragma: no cover
         from sphinx.util import logging as _logging
 
