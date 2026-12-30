@@ -3,9 +3,8 @@
 
 A tube carries uniform curvature, so the transverse flexoelectric coefficient
 is just the slope of the radial polarization against 1/R -- no harmonic fit, no
-ansatz, no phase. This script runs that route and, for the shipped MoS2
-dataset, compares it with the rippled-sheet route, taking care of the
-factor-of-two convention that separates them.
+ansatz, no phase. This script builds the tubes and runs a point-charge probe
+of their geometry, which is a fingerprint and not the coefficient itself.
 
 The input cell may be any of the five 2D lattices (hexagonal, square,
 rectangular, centred-rectangular, oblique), in any orientation, and may be a
@@ -14,7 +13,7 @@ divides out any centring translations and puts it in the conventional setting
 before anything is rolled. Which chiralities a given lattice admits is a
 property of the lattice, not a choice -- ``--candidates`` lists them.
 
-    python examples/nanotubes.py                       # shipped MoS2
+    python examples/nanotubes.py                       # examples/MoS2/POSCAR
     python examples/nanotubes.py --poscar POSCAR.unitcell --candidates
     python examples/nanotubes.py --poscar POSCAR.unitcell \
         --center Mo --shell S --charge Mo=1.083 --charge S=-0.5415 \
@@ -41,7 +40,6 @@ from __future__ import annotations
 import argparse
 import os
 import sys
-import warnings
 
 import numpy as np
 
@@ -49,32 +47,12 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import flexo2d as fx
 
-DATA = os.path.join(
-    os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-    "data", "mos2_ripple.npz",
-)
+MOS2_POSCAR = os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), "MoS2", "POSCAR")
 
-# ------------------------------------------------- defaults for shipped MoS2
+# ------------------------------------------------- defaults for the MoS2 sheet
 MOS2_CHARGES = {"Mo": 1.083, "S": -0.5415}
 DEFAULT_CHIRALITIES = [(8,0),(16, 0), (24, 0), (32, 0), (40, 0), (48,0)]
-
-
-def shipped_mos2_sheet() -> fx.Structure:
-    """One primitive cell of flat MoS2, reduced out of the shipped supercell.
-
-    The shipped cell is a 48-atom rectangular supercell: a *centred* setting of
-    the hexagonal lattice, with rows alternating in y, so the repeat along x
-    spans two Mo columns. Slicing "one column" out of it by hand gives a cell
-    that tiles into 0.176 nm Mo-S bonds instead of 0.236 nm, and nothing about
-    the result looks wrong. :func:`flexo2d.prepare_sheet` finds the centring
-    translations from the atoms and divides them out, which is the only way to
-    do this that cannot be fooled.
-    """
-    series, _ = fx.read_npz(DATA)
-    with warnings.catch_warnings():
-        # The supercell warning is the expected outcome here, not news.
-        warnings.simplefilter("ignore", RuntimeWarning)
-        return fx.prepare_sheet(series.reference)
 
 
 def parse_chiralities(text: str) -> list[tuple[int, int]]:
@@ -99,7 +77,7 @@ def main() -> None:
     ap.add_argument("--poscar", metavar="PATH",
                     help="unit-cell POSCAR/CONTCAR to roll; any 2D lattice, "
                          "any orientation, supercell allowed "
-                         "(default: the shipped MoS2 dataset)")
+                         "(default: examples/MoS2/POSCAR)")
     ap.add_argument("--no-prepare", action="store_true",
                     help="take the --poscar cell exactly as given: no "
                          "reorientation, no reduction, no standard setting. "
@@ -142,7 +120,7 @@ def main() -> None:
         center, shell = args.center, args.shell
         is_shipped = False
     else:
-        sheet = shipped_mos2_sheet()
+        sheet = fx.read_sheet(MOS2_POSCAR)
         charges = dict(MOS2_CHARGES)
         center, shell = "Mo", ["S"]
         is_shipped = True

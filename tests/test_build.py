@@ -5,7 +5,6 @@ import os
 import numpy as np
 import pytest
 
-from conftest import DATA
 from flexo2d.build import _trapezoid as trapezoid
 
 
@@ -258,9 +257,12 @@ def test_tiling_consistency(mos2):
                        one.positions + np.array([one.cell[0, 0], 0.0, 0.0])])
     species2 = list(one.species) * 2
     for sp in ("Mo", "S"):
-        a = np.array(sorted(map(tuple,
-                                tiled[[i for i, s in enumerate(species2) if s == sp]])))
-        b = np.array(sorted(map(tuple, two.positions[two.indices_of(sp)])))
+        # Sort on rounded coordinates: the two S planes share their x, and
+        # rounding noise in the last bit must not decide which comes first.
+        def in_order(p):
+            return p[np.lexsort(np.round(p, 6).T[::-1])]
+        a = in_order(tiled[[i for i, s in enumerate(species2) if s == sp]])
+        b = in_order(two.positions[two.indices_of(sp)])
         np.testing.assert_allclose(a, b, atol=1e-8)
 
 
@@ -495,3 +497,44 @@ def test_ripple_axis_tolerance_is_relative_not_absolute():
     for residue in (1e-3, 0.01, 0.1252):
         with pytest.raises(ValueError, match="along the ripple axis"):
             isometric_ripple(sheet_with(residue), amplitude=0.02, axis=0)
+
+
+# ----------------------------------------------------- the example scripts
+def test_the_example_scripts_start_from_the_relaxed_mos2_sheet(tmp_path):
+    """Both scripts' defaults must work on the POSCAR in examples/MoS2.
+
+    The ripple default has to be the rectangular cell with its long side along
+    x: the hexagonal cell cannot be rippled, and the short side would bend the
+    sheet several times harder at the same amplitude.
+    """
+    import subprocess
+    import sys
+    from pathlib import Path
+
+    from flexo2d import prepare_sheet, read_poscar
+
+    root = Path(__file__).resolve().parents[1]
+    sheet = prepare_sheet(read_poscar(str(root / "examples/MoS2/POSCAR")))
+    a = np.linalg.norm(sheet.cell[0])
+
+    def run(script, *args):
+        r = subprocess.run(
+            [sys.executable, str(root / "examples" / script), *args],
+            cwd=tmp_path, capture_output=True, text=True)
+        assert r.returncode == 0, r.stderr[-2000:]
+        return r.stdout
+
+    run("generate_ripples.py", "--out", "ripples")
+    files = sorted((tmp_path / "ripples").glob("POSCAR_*.vasp"))
+    assert len(files) == 6
+    flat = read_poscar(str(files[0]))
+    assert flat.n_atoms == 48
+    np.testing.assert_allclose(
+        flat.cell[:2, :2], np.diag([8 * np.sqrt(3) * a, a]), atol=1e-6)
+    back = prepare_sheet(flat)
+    assert back.n_atoms == 3
+    assert np.linalg.norm(back.cell[0]) == pytest.approx(a, abs=1e-6)
+
+    out = run("nanotubes.py", "--chiralities", "24,32")
+    assert f"{a:.5f}, {a:.5f} nm" in out
+    assert "(32,0)" in out

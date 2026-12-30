@@ -263,8 +263,8 @@ def test_centring_translations_finds_none_in_a_primitive_cell():
     assert fx.centring_translations(hex_sheet()) == []
 
 
-def test_shipped_cell_is_a_sixteen_fold_supercell(mos2):
-    """The shipped MoS2 cell is a centred rectangular setting, not primitive.
+def test_rectangular_cell_is_a_sixteen_fold_supercell(mos2):
+    """The MoS2 fixture is a centred rectangular setting, not primitive.
 
     This is the trap the whole module exists for: the cell looks like a plain
     rectangle, and the repeat along x spans two Mo columns rather than one.
@@ -288,7 +288,7 @@ def test_reduced_cell_tiles_into_real_bonds(mos2):
     """The reduction has to be checked against the chemistry, not the algebra.
 
     A cell can tile perfectly and still be wrong: cutting one Mo column out of
-    the shipped rectangle gives a cell whose images sit 0.176 nm apart instead
+    that rectangle gives a cell whose images sit 0.176 nm apart instead
     of 0.236 nm. Coordination number and bond length catch that; nothing about
     the cell itself does.
     """

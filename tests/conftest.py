@@ -6,20 +6,60 @@ import pytest
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-DATA = os.path.join(
-    os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-    "data", "mos2_ripple.npz",
-)
+#: Flat 1H-MoS2 for the `mos2` fixture, in nm: the lattice constant, and the
+#: height of each sulfur plane above and below the molybdenum plane.
+MOS2_A = 0.3150002
+MOS2_H = 0.15047
+
+
+def rectangular_mos2(n_columns=8):
+    """Flat MoS2 in the rectangular setting, ``n_columns`` two-cells along x.
+
+    Deliberately not a tidy input. The cell is a *centred* setting of the
+    hexagonal lattice, so it looks primitive and is not, and the sheet sits at
+    z = 0, straddling the periodic boundary, so code that forgets to centre or
+    wrap it has something to get wrong.
+    """
+    from flexo2d import Structure
+
+    ax = MOS2_A * np.sqrt(3.0)
+    species, pos = [], []
+    for sp, x0, z in (("Mo", ax / 3, 0.0), ("S", 0.0, -MOS2_H),
+                      ("S", 0.0, MOS2_H)):
+        for i in range(2 * n_columns):
+            species.append(sp)
+            pos.append([x0 + i * ax / 2, MOS2_A * (0.5 if i % 2 else 1.0), z])
+    return Structure(
+        species=species,
+        positions=np.array(pos),
+        cell=np.diag([n_columns * ax, MOS2_A, 2.8150002]),
+        pbc=(True, True, False),
+        label="MoS2",
+    )
 
 
 @pytest.fixture(scope="session")
 def mos2():
-    """The MoS2 ripple series and its Bader charge table."""
-    from flexo2d import read_npz
+    """A flat MoS2 sheet, ten ripples of it, and a neutral charge table.
 
-    if not os.path.exists(DATA):
-        pytest.skip(f"dataset missing: {DATA}")
-    return read_npz(DATA)
+    Built here rather than read from a file, so no test depends on a dataset
+    being present. The charges are arbitrary but differ atom by atom, which is
+    what a round trip through a file has to preserve.
+    """
+    from flexo2d import ConfigSeries
+    from flexo2d.build import ripple_series
+
+    flat = rectangular_mos2()
+    amplitudes = 0.02 * np.arange(11)
+    bent = ripple_series(flat, amplitudes, center=False)
+    series = ConfigSeries([flat] + list(bent)[1:], amplitudes=amplitudes,
+                          name="MoS2")
+
+    base = np.where(np.asarray(flat.species) == "Mo", 1.083, -0.5415)
+    noise = np.random.default_rng(0).normal(
+        scale=0.005, size=(len(series), flat.n_atoms))
+    charges = base + noise - noise.mean(axis=1, keepdims=True)
+    return series, charges
 
 
 def square_sheet(n=6, a=0.25, charge=1.0):

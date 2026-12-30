@@ -82,7 +82,6 @@ flexo2d/
   charges clusters fields           the point-charge probe. NOT a coefficient
   (the superseded harmonic ripple-fitting pipeline was split out to
    flexo2d-fem -- see "The harmonic route" in docs/api/index.md)
-data/             mos2_ripple.npz     rippled MoS2 monolayer, 11 amplitudes
 examples/         the eight scripts. See running.md
   figures/              where --figures writes
 examples/<Material>/

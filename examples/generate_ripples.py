@@ -29,22 +29,39 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from flexo2d import (                                            # noqa: E402
-    read_npz, read_poscar, supercell, write_extxyz, write_poscar_series,
+    Structure, planar_supercell, read_poscar, read_sheet, supercell,
+    write_extxyz, write_poscar_series,
 )
 # Ripple constructors are not re-exported at the top level: a rippled sheet
 # is a diagnostic here, not a route to a coefficient. See docs/structures.md.
 from flexo2d.build import arc_length, ripple_series                # noqa: E402
 
-DATA = os.path.join(
-    os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-    "data", "mos2_ripple.npz",
-)
+MOS2_POSCAR = os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), "MoS2", "POSCAR")
+
+
+def default_mos2_sheet():
+    """The relaxed MoS2 sheet as a flat 48-atom rectangular cell.
+
+    A ripple needs a cell whose other in-plane vector is perpendicular to it,
+    which the hexagonal primitive cell is not. ``(-1, 2)`` is the direction
+    orthogonal to ``a1`` at gamma = 60 degrees, the setting `read_sheet`
+    returns, and eight repeats of it give a ripple period of about 4.4 nm.
+    """
+    cell = planar_supercell(read_sheet(MOS2_POSCAR), (-1, 2), (-1, 0))
+    # that direction comes out along y; turn the sheet so it runs along x
+    turn = np.array([[0.0, -1.0, 0.0], [1.0, 0.0, 0.0], [0.0, 0.0, 1.0]])
+    return supercell(Structure(species=cell.species,
+                               positions=cell.positions @ turn,
+                               cell=cell.cell @ turn, pbc=cell.pbc,
+                               label="MoS2"), 8)
 
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--unitcell", help="flat POSCAR to start from "
-                                       "(default: the flat MoS2 reference)")
+                                       "(default: examples/MoS2/POSCAR, as a "
+                                       "48-atom rectangular cell)")
     ap.add_argument("--nx", type=int, default=1,
                     help="supercell repeats along the ripple direction")
     ap.add_argument("--ny", type=int, default=1)
@@ -61,8 +78,8 @@ def main() -> int:
     if args.unitcell:
         flat = read_poscar(args.unitcell)
     else:
-        flat = read_npz(DATA)[0][0]
-        print("starting from the flat MoS2 reference in data/")
+        flat = default_mos2_sheet()
+        print("starting from the relaxed MoS2 sheet in examples/MoS2/POSCAR")
 
     if args.nx > 1 or args.ny > 1:
         flat = supercell(flat, args.nx, args.ny)

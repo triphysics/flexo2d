@@ -93,7 +93,7 @@ python examples/nanotubes.py --poscar examples/hBN/POSCAR \
     --chiralities 5,6,7,8 --center B --shell N --write tubes/
 ```
 
-With no `--poscar` it runs on the shipped MoS₂ dataset.
+With no `--poscar` it runs on `examples/MoS2/POSCAR`.
 
 | flag | what it does |
 |---|---|

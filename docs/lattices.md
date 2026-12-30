@@ -77,8 +77,8 @@ invisible in the file and each silently change what `(n, m)` means:
    from a paper is a different tube.
 
 **Point 2 is not a corner case, and it cost a day of this project's time.** The
-shipped MoS₂ cell is a rectangular setting of the hexagonal lattice: a centred
-two-point cell with `b/a = √3`, whose rows alternate in `y`, so the repeat along
+MoS₂ cell first used here was a rectangular setting of the hexagonal lattice: a
+centred two-point cell with `b/a = √3`, whose rows alternate in `y`, so the repeat along
 `a` spans *two* Mo columns. Slicing out "one column" by eye produces a cell that
 tiles into 0.176 nm Mo–S bonds instead of 0.236 nm — and nothing about the
 result looks wrong until you count the coordination. That mistake produced a

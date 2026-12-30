@@ -24,9 +24,9 @@ def hex_lattice():
 
 @pytest.fixture(scope="module")
 def mos2_primitive(mos2):
-    """One primitive cell of flat MoS2, cut out of the shipped supercell.
+    """One primitive cell of flat MoS2, cut out of the rectangular supercell.
 
-    The shipped cell is a rectangular setting of the hexagonal lattice: rows of
+    That cell is a rectangular setting of the hexagonal lattice: rows of
     atoms alternate between y = 0.1575 and y = 0.3150 nm, so the true repeat
     along x is **two** Mo columns, not one. Slicing out a single column gives a
     cell that tiles into a structure with 0.176 nm Mo-S bonds instead of
@@ -170,7 +170,7 @@ def test_planar_supercell_matches_diagonal_supercell(mos2_primitive):
     np.testing.assert_allclose(general.cell, diagonal.cell, atol=1e-12)
 
     # Same point set modulo the lattice, independent of atom ordering. The
-    # comparison has to be modular: the shipped cell reports one coordinate as
+    # comparison has to be modular: that supercell reports one coordinate as
     # -2e-7, so the two routines legitimately place that atom one lattice
     # vector apart.
     def wrapped(structure):
