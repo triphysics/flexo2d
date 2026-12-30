@@ -185,7 +185,9 @@ material.
 | [docs/mlip.md](docs/mlip.md) | machine-learned relaxation, and the charge models that score it |
 | [docs/validation.md](docs/validation.md) | every check, in full, and the caveats that remain |
 | [docs/citing.md](docs/citing.md) | how to cite this package, and the literature it rests on |
-| [TODO.md](TODO.md) | what is not done |
+
+The same pages, with the API reference, are online at
+[flexo2d.readthedocs.io](https://flexo2d.readthedocs.io).
 
 The API reference is the docstrings, which are the authority for behaviour;
 `flexo2d.density` carries the derivation of the observable.

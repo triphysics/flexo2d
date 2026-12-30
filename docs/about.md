@@ -62,8 +62,7 @@ validated against, and the literature it rests on.
 ## Reporting a problem
 
 Open an issue at [github.com/triphysics/flexo2d/issues](https://github.com/triphysics/flexo2d/issues),
-with the command you ran and what it printed. [`../TODO.md`](../TODO.md) lists what is known
-to be missing, so a check there may save the message.
+with the command you ran and what it printed.
 
 ## Layout
 

@@ -47,7 +47,8 @@ Supplemental Material is PBE/GGA. This package computes PBE, so Table 5 is
 the like-for-like row. Scoring against Table I was the largest error in this
 benchmark, and the pages here say which table every number is against.
 
-The open work is in [`../TODO.md`](../TODO.md).
+The runs still outstanding are listed under
+[What is not yet run](validation.md#what-is-not-yet-run).
 
 ```{toctree}
 :hidden:

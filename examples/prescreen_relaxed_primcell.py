@@ -708,7 +708,7 @@ def main() -> None:
               f"was then tested by\n  the DFT relaxations themselves and "
               f"REFUTED: h-BN moved +2.6 %, against a\n  phi^LM good to "
               f"1.0 %. The geometric half of the argument survived; see\n"
-              f"  `docs/validation.md` and `TODO.md`.\n\n"
+              f"  `docs/validation.md`.\n\n"
               f"  What is still useful here is the breathing/buckling "
               f"decomposition and\n  `--export-seeds`; the latter is also "
               f"what `validate_mlip.py --kind nanotubes`\n  writes, which is "

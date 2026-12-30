@@ -1986,7 +1986,7 @@ def _sheet_thickness(path: str) -> float:
 LM_BUCKLING_MOVE_PCT = {"hBN": (-0.7, 0.1), "MoS2": (-0.7, 0.8)}
 
 
-#: h-BN's pre-registered `dZ*/da` test, recorded in TODO.md before either run
+#: h-BN's pre-registered `dZ*/da` test, recorded before either run
 #: went out. phi^LM moved +2.6 % between the two sheets while the buckling
 #: moved -0.7 % to +0.1 %, so to first order the charges must supply
 #: +2.5 % to +3.3 % over a strain of +0.358 %. Stated here so the route
@@ -2039,7 +2039,7 @@ def _dz_da_report(rows) -> None:
               "between the two")
         print("    sheets while its buckling moved under 1 %, which leaves the "
               "charges. The")
-        print("    prediction is pre-registered in TODO.md -- Z*_xx between "
+        print("    prediction is pre-registered -- Z*_xx between "
               "2.773 and 2.795 e,")
         print("    a dlnZ*/dlna of 7.0 to 9.2, and **below 2.733 e refutes "
               "it.**")

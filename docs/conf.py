@@ -146,12 +146,12 @@ html_favicon = "_static/logo-dark.svg"
 exclude_patterns = ["_build", "Thumbs.db", ".DS_Store"]
 
 # -- links out of docs/ ----------------------------------------------------
-# ``README.md`` and ``TODO.md`` live beside the source directory, so they are
-# not pages of this site and MyST drops a link to them, leaving plain text.
+# ``README.md`` lives beside the source directory, so it is not a page of this
+# site and MyST drops a link to it, leaving plain text.
 # The Markdown keeps the relative link, which is what works on GitHub and what
 # ``tests/test_docs.py::test_every_local_link_resolves`` checks; the build
 # points it at the file on GitHub instead. No warning class is suppressed.
-_OUTSIDE = re.compile(r"\]\(\.\./((?:README|TODO)\.md(?:#[^)\s]*)?)\)")
+_OUTSIDE = re.compile(r"\]\(\.\./(README\.md(?:#[^)\s]*)?)\)")
 _BLOB = "https://github.com/triphysics/flexo2d/blob/main/"
 
 

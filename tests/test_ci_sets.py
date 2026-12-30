@@ -2496,7 +2496,7 @@ def test_the_sheet_sits_at_its_own_measured_minimum(mat):
 
     against shipped 2.51297 / 3.18443 / 3.32229 / 3.70000 / 2.46800, i.e.
     0.0008-0.014 %. Graphene is the loose one and the only sheet relaxed
-    outside this repo, which is the open item recorded in TODO.md.
+    outside this repo, which is still open.
     """
     import glob
     import re
@@ -2566,9 +2566,6 @@ def test_the_rename_left_nothing_behind():
                 continue
             path = os.path.join(root, name)
             rel = os.path.relpath(path, HERE)
-            # The open-items list may name the old layout.
-            if rel == "TODO.md":
-                continue
             try:
                 text = open(path, errors="ignore").read()
             except OSError:

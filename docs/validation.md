@@ -370,7 +370,7 @@ back null.
   transfer between units are not included. Applied to graphene it returns
   identically zero, because all Bader charges vanish by symmetry — while
   graphene's real flexoelectric response comes entirely from π–σ
-  rehybridization. See TODO.md P1/P3.
+  rehybridization.
 * **Three numbers this package prints are not coefficients.** The first
   radial moment, the point-charge probe, and anything the retired harmonic
   ripple route produced. The README's

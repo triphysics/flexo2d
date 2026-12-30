@@ -28,6 +28,7 @@ classifiers = [
 ]
 
 [project.urls]
+Documentation = "https://flexo2d.readthedocs.io"
 Repository = "https://github.com/triphysics/flexo2d"
 Issues = "https://github.com/triphysics/flexo2d/issues"
 "Harmonic/FEM companion" = "https://github.com/triphysics/flexo2d-fem"

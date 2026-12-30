@@ -724,7 +724,7 @@ def test_the_example_script_is_the_single_source_for_published_values():
 # --------------------------------------------------------------------------
 # structure: one page, one H1; every local link resolving
 # --------------------------------------------------------------------------
-PROSE = ([ROOT / "README.md", ROOT / "TODO.md"]
+PROSE = ([ROOT / "README.md"]
          + sorted((ROOT / "docs").glob("*.md")))
 
 
@@ -849,12 +849,11 @@ CONSISTENT_FIGURES = {
         (r"MoS₂ re-rolled \*\*×(\d\.\d+)\*\*", "1.018"),
     # The ENCUT 450 equilibrium lattice constant of h-BN, which decides
     # whether the sheet the tubes are rolled from is final. Stated in
-    # TODO.md, validation.md and method.md.
-    # Anchored on "equilibrium" rather than on one phrasing: TODO.md says
-    # "moves +0.73 mA = +0.029 %", validation.md "moves by +0.73 mA, which is
-    # +0.029 % in `a`" and method.md "the equilibrium `a` moves +0.029 %".
-    # A pattern tied to any one of those would bind in one file and leave the
-    # other two free to drift, which passes.
+    # validation.md and method.md.
+    # Anchored on "equilibrium" rather than on one phrasing: validation.md
+    # says "moves by +0.73 mA, which is +0.029 % in `a`" and method.md "the equilibrium `a` moves +0.029 %".
+    # A pattern tied to either of those would bind in one file and leave the
+    # other free to drift, which passes.
     "hBN equilibrium a shift between cutoffs":
         (r"equilibrium[^\n]{0,60}?\+(\d\.\d{3}) ?%", "0.029"),
     "hBN equilibrium a at the production cutoff":
@@ -869,7 +868,7 @@ CONSISTENT_FIGURES = {
     "MoS2 equilibrium a shift between cutoffs (prose)":
         (r"MoS₂ moves only \*\*\+(\d\.\d{4}) ?%\*\*", "0.0059"),
     # The complete split, measured on the re-rolled sheets. All four values
-    # appear in both TODO.md and docs/validation.md. phi^LM is the derived
+    # appear in docs/validation.md. phi^LM is the derived
     # term and the two propagated errors are what stop it being read as a
     # measurement, so they are pinned beside the values they qualify.
     "h-BN total, re-rolled sheet":
@@ -883,9 +882,9 @@ CONSISTENT_FIGURES = {
     "MoS2 lattice-mediated, re-rolled sheet":
         (r"\*\*MoS₂\*\* ours \| −0\.3361 \| (−0\.\d{4}) \|", "−0.0413"),
     # The same four values as the README states them. The patterns above are
-    # tied to the `**h-BN** ours |` table shape, which exists only in TODO.md
-    # and validation.md -- so the README's copy, which is the first thing a
-    # reader sees, was free to drift from both. It did: it quoted the
+    # tied to the `**h-BN** ours |` table shape, which exists only in
+    # validation.md -- so the README's copy, which is the first thing a
+    # reader sees, was free to drift from it. It did: it quoted the
     # as-built totals and "+7 %" for months after the re-roll.
     "h-BN total, as the README states it":
         (r"h-BN (−0\.\d{4}) vs −0\.2262", "−0.2219"),
@@ -905,7 +904,7 @@ CONSISTENT_FIGURES = {
     # Two entries rather than one alternation: the test reads group(1),
     # so a branch that does not capture would report None and be read as
     # drift. Both carry the same expected value, which is what ties the
-    # table in TODO.md to the prose in validation.md.
+    # table to the prose.
     "hBN phi^LM move between the two sheets, as stated in prose":
         (r"\*\*\+(\d\.\d) ?%\*\* for h-BN between", "2.6"),
     "hBN buckling change across the two sheets":
@@ -1212,15 +1211,7 @@ def test_the_attic_is_gone_and_nothing_still_points_at_it():
         if path.is_dir() or path.suffix not in (".py", ".md", ".toml"):
             continue
         rel = path.relative_to(ROOT).as_posix()
-        # The roadmap is exempt because its whole job is to record what was
-        # done, including the removal itself: four of its closed items say
-        # the attic subpackage is gone, and have to name it to say so. That
-        # page was `TODO.md` at the root until 2026-12-16 and the exemption
-        # matched on that name; both spellings are listed so the rename
-        # cannot silently re-arm the check against a page that is supposed
-        # to say this.
-        if (rel.startswith((".git/", "build/", "docs/_build/"))
-                or rel == "TODO.md"):
+        if rel.startswith((".git/", "build/", "docs/_build/")):
             continue
         if "__pycache__" in rel or "egg-info" in rel:
             continue
@@ -1814,7 +1805,7 @@ def test_the_born_route_states_the_significance_of_the_phi_lm_move():
 #: Pages a reader is given as instructions. They must
 #: not name a module that has since been deleted or moved, because a reader
 #: pastes them.
-INSTRUCTIONAL = ([ROOT / "README.md", ROOT / "TODO.md"]
+INSTRUCTIONAL = ([ROOT / "README.md"]
                  + sorted((ROOT / "docs").glob("*.md"))
                  + sorted((ROOT / "docs" / "api").glob("*.md")))
 
@@ -1863,7 +1854,7 @@ def test_no_instructional_page_names_code_this_repository_does_not_have():
             if any(e in window for e in ELSEWHERE):
                 continue
             missing.append(f"{rel} names {m.group(1)}, which is not in the tree")
-        for m in re.finditer(r"flexo2d\.(?!git\b)([a-z_][a-z_0-9]*)", text):
+        for m in re.finditer(r"flexo2d\.(?!git\b|readthedocs\.io\b)([a-z_][a-z_0-9]*)", text):
             if m.group(1) in exported:
                 continue
             window = text[max(0, m.start() - _ELSEWHERE_WINDOW):

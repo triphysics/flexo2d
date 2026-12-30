@@ -654,7 +654,7 @@ INCAR_STRESS_RELAX = INCAR_LATTICE_RELAX.replace(
 #: run before the clamped-ion sets existed, with no `PREC` line (so VASP's
 #: default `Normal`, against the clamped-ion runs' `Accurate`) and, for one
 #: MoS2 tube, `EDIFF = 1E-05` against `1E-06`. Those are small, but they are
-#: unquantified, and `TODO.md` carries a re-run to bound them. Deriving this
+#: unquantified, and only a re-run would bound them. Deriving this
 #: INCAR from `INCAR_CI` by changing only the ionic tags means the two new
 #: materials have no such gap: their clamped-ion and relaxed runs differ in
 #: exactly one thing.
