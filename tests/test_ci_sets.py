@@ -3315,3 +3315,48 @@ def test_the_stale_bec_notice_stops_asking_once_it_has_been_answered(
     assert "answers whether Z* moves with a" in src, (
         "the open-question branch was removed rather than gated, so a "
         "material awaiting its BEC_relaxed_cell run is told nothing.")
+
+
+@pytest.mark.parametrize("shift_A,verdict,word", [
+    (0.003, True, "ONE BASIN"),
+    (0.020, None, "INCONCLUSIVE"),
+    (0.080, False, "TWO BASINS"),
+])
+def test_the_roll_control_reads_displacements_in_angstrom(
+        tmp_path, monkeypatch, capsys, shift_A, verdict, word):
+    """A planted shift must come back at its own size.
+
+    `Structure` is in nm and the thresholds are in Angstrom. `roll_control`
+    compared the two directly, so every displacement read ten times small:
+    0.020 A was reported as 2.00 mA and passed a 5 mA gate it had failed.
+    The margin it printed was a further factor of 1000 out.
+    """
+    mod = _ana()
+    src = os.path.join(EXAMPLES, "hBN", "dft", "nanotubes_CI",
+                       "POSCAR_00.vasp")
+    lines = open(src).read().splitlines()
+    n = sum(int(x) for x in lines[6].split())
+    assert lines[7].strip().lower().startswith("d"), "expected Direct"
+    moved = list(lines)
+    x, y, z = (float(v) for v in lines[8].split()[:3])
+    c = float(lines[4].split()[2]) * float(lines[1])
+    # one atom along the axis; removing the mean leaves (n-1)/n of it there
+    moved[8] = f"  {x:.16f} {y:.16f} {z + shift_A * n / (n - 1) / c:.16f}"
+    for sub, body in (("nanotubes", moved),
+                      ("nanotubes_roll_control", lines)):
+        run = tmp_path / sub / "00.vasp"
+        run.mkdir(parents=True)
+        (run / "CONTCAR").write_text("\n".join(body) + "\n")
+    (tmp_path / "nanotubes" / "PROVENANCE.md").write_text("seeded")
+    monkeypatch.setattr(mod, "converged", lambda p: True)
+    monkeypatch.setattr(mod, "read_outcar_energy", lambda p: -1.0)
+
+    got = mod.roll_control("hBN", {"relaxed": "nanotubes"}, str(tmp_path))
+    out = capsys.readouterr().out
+    assert got is verdict, out
+    assert word in out, out
+    m = re.search(r"max \|dr\|[^\n]*?([\d.]+) mA", out)
+    assert float(m.group(1)) == pytest.approx(1000 * shift_A, abs=0.02), out
+    if verdict:
+        margin = float(re.search(r"ONE BASIN: ([\d.]+)x", out).group(1))
+        assert margin == pytest.approx(0.005 / shift_A, abs=0.06), out

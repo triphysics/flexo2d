@@ -1299,7 +1299,7 @@ def roll_control(name: str, cfg: dict, base: str) -> bool | None:
     d = (b.positions - a.positions) @ inv
     d[:, 2] -= np.round(d[:, 2])        # the axis is periodic; the other two are not
     d -= d.mean(axis=0)                 # a free rigid translation, not a difference
-    dr = d @ a.cell
+    dr = 10.0 * (d @ a.cell)            # nm to Angstrom, as the thresholds are
     xy = a.positions[:, :2] - a.positions[:, :2].mean(axis=0)
     rhat = xy / np.linalg.norm(xy, axis=1)[:, None]
     radial = (dr[:, :2] * rhat).sum(axis=1)
@@ -1324,7 +1324,7 @@ def roll_control(name: str, cfg: dict, base: str) -> bool | None:
     print(f"    {'  of which axial':<34} "
           f"{1000 * np.abs(dr[:, 2]).max():9.2f} mA")
     if worst <= SEED_SAME_BASIN_A:
-        print(f"    -> ONE BASIN: {1000 * SEED_SAME_BASIN_A / max(worst, 1e-9):.0f}x "
+        print(f"    -> ONE BASIN: {SEED_SAME_BASIN_A / max(worst, 1e-9):.1f}x "
               f"inside the {1000 * SEED_SAME_BASIN_A:.0f} mA that EDIFFG itself "
               f"leaves, so the\n       seeded series measures the same minimum "
               f"the slow route would have.")
