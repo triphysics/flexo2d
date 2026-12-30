@@ -1,0 +1,40 @@
+{
+  "banner": "MACHINE-LEARNED POTENTIAL -- NOT DFT",
+  "written": "2026-12-06T19:50:38",
+  "index": 2,
+  "label": "ripp 02",
+  "n_atoms": 20,
+  "settings": {
+    "backend": "mace",
+    "model": "medium",
+    "fmax": 0.005,
+    "optimizer": "lbfgs",
+    "steps": 400,
+    "device": "cpu",
+    "threads": 8,
+    "cell": "fixed (matches ISIF = 2)",
+    "reference": "hBN/dft/ripples"
+  },
+  "energy_eV": -175.02855010019056,
+  "energy_per_atom_eV": -8.751427505009527,
+  "fmax_eV_per_Ang": 0.004303868225772505,
+  "steps": 3,
+  "converged": true,
+  "max_displacement_nm": 0.0004844693902748516,
+  "rms_displacement_nm": 0.000321485118796047,
+  "drift_nm": [
+    5.620504062164855e-17,
+    2.9511324368415595e-18,
+    -8.881784197001253e-17
+  ],
+  "atom_order": {
+    "regrouped_by_species": false,
+    "file_index_to_memory_index": null
+  },
+  "vs_reference": {
+    "max_dr_nm": 0.0002630320119447257,
+    "rms_dr_nm": 0.000163575459678532,
+    "reference_energy_eV": -175.92787522,
+    "note": "rigid translation removed; energies are not comparable between methods, only differences within one method"
+  }
+}

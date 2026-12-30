@@ -1,0 +1,65 @@
+{
+  "banner": "MACHINE-LEARNED POTENTIAL -- NOT DFT",
+  "written": "2026-12-07T18:52:26",
+  "settings": {
+    "backend": "mace",
+    "model": "default",
+    "fmax": 0.005,
+    "optimizer": "lbfgs",
+    "steps": 400,
+    "device": "cpu",
+    "threads": 8,
+    "cell": "fixed (matches ISIF = 2)",
+    "reference": "MoS2/dft/ripples"
+  },
+  "structures": [
+    {
+      "index": 0,
+      "label": "ripp 00",
+      "energy_eV": -260.6004193037611,
+      "converged": true,
+      "steps": 2,
+      "fmax_eV_per_Ang": 0.0002638697816262636
+    },
+    {
+      "index": 1,
+      "label": "ripp 01",
+      "energy_eV": -260.59679366480134,
+      "converged": true,
+      "steps": 40,
+      "fmax_eV_per_Ang": 0.004198542819829611
+    },
+    {
+      "index": 2,
+      "label": "ripp 02",
+      "energy_eV": -260.5631815619874,
+      "converged": true,
+      "steps": 50,
+      "fmax_eV_per_Ang": 0.003952861588841531
+    },
+    {
+      "index": 3,
+      "label": "ripp 03",
+      "energy_eV": -260.43009388543777,
+      "converged": true,
+      "steps": 55,
+      "fmax_eV_per_Ang": 0.0044746134023986636
+    },
+    {
+      "index": 4,
+      "label": "ripp 04",
+      "energy_eV": -260.0839503924804,
+      "converged": true,
+      "steps": 54,
+      "fmax_eV_per_Ang": 0.004363569171867181
+    },
+    {
+      "index": 5,
+      "label": "ripp 05",
+      "energy_eV": -259.54466692168575,
+      "converged": true,
+      "steps": 53,
+      "fmax_eV_per_Ang": 0.004419399610709793
+    }
+  ]
+}

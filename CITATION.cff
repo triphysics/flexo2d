@@ -1,0 +1,61 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "flexo2d: the flexoelectric response of a 2D material, from nanotube DFT output"
+abstract: >-
+  Computes the flexovoltage of a bent two-dimensional sheet directly from the
+  charge density of nanotube DFT runs, with no charges assigned to any atom.
+  The observable is the electrostatic potential step across the tube wall,
+  obtained from Poisson's equation for a neutral cell with cylindrical
+  symmetry, and extrapolated to zero curvature. The clamped-ion and
+  lattice-mediated halves are separated by subtraction of two runs rather
+  than modelled.
+type: software
+authors:
+  - family-names: Pandey
+    given-names: Tribhuwan
+    orcid: "https://orcid.org/0000-0002-0373-7716"
+    affiliation: "University of Antwerpen"
+version: "0.1.0"
+date-released: "2026-12-16"
+license: BSD-3-Clause
+keywords:
+  - flexoelectricity
+  - 2D materials
+  - nanotubes
+  - density functional theory
+references:
+  - type: article
+    title: "Direct and converse flexoelectricity in two-dimensional materials"
+    authors:
+      - family-names: Springolo
+        given-names: Matteo
+      - family-names: Royo
+        given-names: Miquel
+      - family-names: Stengel
+        given-names: Massimiliano
+    journal: "Physical Review Letters"
+    volume: 127
+    issue: 21
+    start: 216801
+    year: 2021
+    doi: "10.1103/PhysRevLett.127.216801"
+    notes: >-
+      The reference this package is validated against. The GGA numbers used
+      for comparison are supplement Table 5, not main-text Table I, which is
+      LDA.
+  - type: article
+    title: "In-plane flexoelectricity in two-dimensional D3d crystals"
+    authors:
+      - family-names: Springolo
+        given-names: Matteo
+      - family-names: Royo
+        given-names: Miquel
+      - family-names: Stengel
+        given-names: Massimiliano
+    journal: "Physical Review Letters"
+    volume: 131
+    issue: 23
+    start: 236203
+    year: 2023
+    doi: "10.1103/PhysRevLett.131.236203"
+    notes: "The in-plane block."

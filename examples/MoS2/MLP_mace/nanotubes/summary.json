@@ -1,0 +1,65 @@
+{
+  "banner": "MACHINE-LEARNED POTENTIAL -- NOT DFT",
+  "written": "2026-12-07T18:44:40",
+  "settings": {
+    "backend": "mace",
+    "model": "default",
+    "fmax": 0.005,
+    "optimizer": "lbfgs",
+    "steps": 400,
+    "device": "cpu",
+    "threads": 8,
+    "cell": "fixed (matches ISIF = 2)",
+    "reference": "MoS2/dft/nanotubes"
+  },
+  "structures": [
+    {
+      "index": 0,
+      "label": "nano 00",
+      "energy_eV": -515.4735768817449,
+      "converged": true,
+      "steps": 19,
+      "fmax_eV_per_Ang": 0.0027222093982924513
+    },
+    {
+      "index": 1,
+      "label": "nano 01",
+      "energy_eV": -559.430225965983,
+      "converged": true,
+      "steps": 19,
+      "fmax_eV_per_Ang": 0.003002159089035439
+    },
+    {
+      "index": 2,
+      "label": "nano 02",
+      "energy_eV": -647.1006587592493,
+      "converged": true,
+      "steps": 19,
+      "fmax_eV_per_Ang": 0.003750042546831669
+    },
+    {
+      "index": 3,
+      "label": "nano 03",
+      "energy_eV": -734.5546425967174,
+      "converged": true,
+      "steps": 19,
+      "fmax_eV_per_Ang": 0.0044940444800495765
+    },
+    {
+      "index": 4,
+      "label": "nano 04",
+      "energy_eV": -865.4881642433343,
+      "converged": true,
+      "steps": 20,
+      "fmax_eV_per_Ang": 0.0015908043929943997
+    },
+    {
+      "index": 5,
+      "label": "nano 05",
+      "energy_eV": -1039.7946224231248,
+      "converged": true,
+      "steps": 20,
+      "fmax_eV_per_Ang": 0.0021820096906868267
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "banner": "MACHINE-LEARNED POTENTIAL -- NOT DFT",
+  "written": "2026-12-06T20:00:23",
+  "index": 0,
+  "label": "nano 00",
+  "n_atoms": 40,
+  "settings": {
+    "backend": "orb",
+    "model": "default",
+    "fmax": 0.005,
+    "optimizer": "lbfgs",
+    "steps": 400,
+    "device": "cpu",
+    "threads": 8,
+    "cell": "fixed (matches ISIF = 2)",
+    "reference": "Phosphorene/dft/nanotubes"
+  },
+  "energy_eV": -212.5929412841797,
+  "energy_per_atom_eV": -5.3148235321044925,
+  "fmax_eV_per_Ang": 0.004609387833625078,
+  "steps": 28,
+  "converged": true,
+  "max_displacement_nm": 0.01647784727075773,
+  "rms_displacement_nm": 0.014672352734225966,
+  "drift_nm": [
+    1.9412795010387283e-09,
+    -1.4855063790175648e-09,
+    6.1482156588484e-11
+  ],
+  "atom_order": {
+    "regrouped_by_species": false,
+    "file_index_to_memory_index": null
+  },
+  "vs_reference": {
+    "max_dr_nm": 0.021853715602400285,
+    "rms_dr_nm": 0.020377747885810912,
+    "reference_energy_eV": -212.61404632,
+    "note": "rigid translation removed; energies are not comparable between methods, only differences within one method"
+  }
+}

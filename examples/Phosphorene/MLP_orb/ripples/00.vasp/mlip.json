@@ -1,0 +1,40 @@
+{
+  "banner": "MACHINE-LEARNED POTENTIAL -- NOT DFT",
+  "written": "2026-12-07T17:50:22",
+  "index": 0,
+  "label": "ripp 00",
+  "n_atoms": 20,
+  "settings": {
+    "backend": "orb",
+    "model": "default",
+    "fmax": 0.005,
+    "optimizer": "lbfgs",
+    "steps": 400,
+    "device": "cpu",
+    "threads": 8,
+    "cell": "fixed (matches ISIF = 2)",
+    "reference": "Phosphorene/dft/ripples"
+  },
+  "energy_eV": -107.17046356201172,
+  "energy_per_atom_eV": -5.358523178100586,
+  "fmax_eV_per_Ang": 0.0015068737557157874,
+  "steps": 4,
+  "converged": true,
+  "max_displacement_nm": 0.0005176697261881888,
+  "rms_displacement_nm": 0.0004978855279097776,
+  "drift_nm": [
+    5.324182414390144e-11,
+    5.398993474497728e-12,
+    -8.723877176208816e-11
+  ],
+  "atom_order": {
+    "regrouped_by_species": false,
+    "file_index_to_memory_index": null
+  },
+  "vs_reference": {
+    "max_dr_nm": 0.0003895832175041986,
+    "rms_dr_nm": 0.0003695784855730498,
+    "reference_energy_eV": -107.26342138,
+    "note": "rigid translation removed; energies are not comparable between methods, only differences within one method"
+  }
+}

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="flexo2d">
+  <title>flexo2d</title>
+  <!-- The small mark: a tube seen down its axis, with one atom
+       marked. It is the 32 px / 16 px sibling of the full
+       ball-and-stick nanotube in nanotube-{light,dark}.svg,
+       which has 315 elements and is a smudge at this size.
+       Same palette, no arrows: at 16 px a direction cannot be
+       read, and a direction that cannot be read is noise. -->
+  <circle cx="32" cy="32" r="32" fill="#0B1220"/>
+  <circle cx="32" cy="32" r="18" fill="none" stroke="#2DD4BF" stroke-width="8"/>
+  <circle cx="44.7" cy="19.3" r="5.4" fill="#FBBF24"/>
+</svg>

@@ -1,0 +1,27 @@
+{
+  "note": "geometry only; no MLIP number enters a result",
+  "settings": {
+    "backend": "orb",
+    "device": "cpu",
+    "fmax": 0.005,
+    "model": "orb_v3_conservative_inf_omat",
+    "optimizer": "lbfgs",
+    "threads": 1
+  },
+  "sheet": "MoS2/POSCAR",
+  "tube": {
+    "breathing_mA": 178.06851902752916,
+    "buckling_mA": -19.024964901741548,
+    "chirality": [
+      20,
+      20
+    ],
+    "converged": true,
+    "energy_eV": null,
+    "fmax_eV_per_Ang": null,
+    "max_A": 0.19320672099952635,
+    "radius_nm": 1.75566986311053,
+    "rms_A": 0.18018418919135032,
+    "steps": -1
+  }
+}

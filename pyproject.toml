@@ -1,0 +1,78 @@
+[build-system]
+requires = ["setuptools>=77"]   # PEP 639 `license` string; 61 rejects it
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "flexo2d"
+version = "0.1.0"
+description = "The flexoelectric response of a 2D material, from nanotube DFT output"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "BSD-3-Clause"
+license-files = ["LICENSE"]
+authors = [{name = "Tribhuwan Pandey"}]
+dependencies = ["numpy>=1.20"]
+keywords = [
+    "flexoelectricity",
+    "2D materials",
+    "nanotubes",
+    "DFT",
+    "VASP",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Physics",
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+]
+
+[project.urls]
+Repository = "https://github.com/triphysics/flexo2d"
+Issues = "https://github.com/triphysics/flexo2d/issues"
+"Harmonic/FEM companion" = "https://github.com/triphysics/flexo2d-fem"
+
+[project.optional-dependencies]
+plotting = ["matplotlib>=3.4"]
+test = ["pytest>=7"]
+# flexo2d.mlip needs an ASE calculator; the backend itself is yours to pick.
+# Install exactly one of mace-torch / orb-models / fairchem-core beside it.
+mlip = ["ase>=3.22"]
+# The ORB path targets the 0.7.0 API: ORBCalculator moved into
+# orb_models.forcefield.inference.calculator, the pretrained builders return a
+# (model, adapter) pair, and the adapter is a required positional argument.
+# 0.5.x is not supported -- on it, flexo2d.mlip.orb_calculator raises
+# ImportError on the first line rather than failing later on a tuple.
+orb = ["ase>=3.22", "orb-models>=0.7.0"]
+# The prose pages are Markdown, so MyST rather than a conversion step; the
+# docstrings are NumPy style, so numpydoc rather than napoleon. matplotlib
+# is mocked in docs/conf.py, so a documentation build does not pull a
+# plotting stack.
+docs = [
+    "sphinx>=7",
+    "myst-parser>=2",
+    "numpydoc>=1.6",
+    "sphinx-breeze-theme>=0.13",
+]
+
+# There is no console script. The one that existed drove the superseded
+# harmonic pipeline, which now lives in its own repository:
+#   https://github.com/triphysics/flexo2d-fem
+
+[tool.setuptools]
+# The retired harmonic pipeline used to live here, unshipped. It is now at
+#   https://github.com/triphysics/flexo2d-fem
+# where it is the analytic benchmark for a C1 finite-element solver -- a
+# verification asset rather than a retired route kept out of sentiment. The
+# record of why the harmonic route was abandoned went with it, stated in
+# that repository's README and pinned by a test. sympy left with it too:
+# nothing in flexo2d solves symbolically, and the flexovoltage route is
+# pure numpy.
+packages = ["flexo2d"]
+
+[tool.setuptools.package-data]
+flexo2d = []
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["error::DeprecationWarning"]

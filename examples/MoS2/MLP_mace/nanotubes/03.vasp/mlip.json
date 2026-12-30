@@ -1,0 +1,40 @@
+{
+  "banner": "MACHINE-LEARNED POTENTIAL -- NOT DFT",
+  "written": "2026-12-07T18:44:40",
+  "index": 3,
+  "label": "nano 03",
+  "n_atoms": 102,
+  "settings": {
+    "backend": "mace",
+    "model": "default",
+    "fmax": 0.005,
+    "optimizer": "lbfgs",
+    "steps": 400,
+    "device": "cpu",
+    "threads": 8,
+    "cell": "fixed (matches ISIF = 2)",
+    "reference": "MoS2/dft/nanotubes"
+  },
+  "energy_eV": -734.5546425967174,
+  "energy_per_atom_eV": -7.201516103889386,
+  "fmax_eV_per_Ang": 0.0044940444800495765,
+  "steps": 19,
+  "converged": true,
+  "max_displacement_nm": 0.01926474329850835,
+  "rms_displacement_nm": 0.01627874084756408,
+  "drift_nm": [
+    -2.624262463109071e-15,
+    6.783244989670565e-15,
+    -1.5151188286672484e-17
+  ],
+  "atom_order": {
+    "regrouped_by_species": false,
+    "file_index_to_memory_index": null
+  },
+  "vs_reference": {
+    "max_dr_nm": 0.0070679872440118805,
+    "rms_dr_nm": 0.005063686254113594,
+    "reference_energy_eV": -736.90150679,
+    "note": "rigid translation removed; energies are not comparable between methods, only differences within one method"
+  }
+}

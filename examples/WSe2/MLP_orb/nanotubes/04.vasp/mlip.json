@@ -1,0 +1,34 @@
+{
+  "banner": "MACHINE-LEARNED POTENTIAL -- NOT DFT",
+  "written": "2026-12-11T15:37:47",
+  "index": 4,
+  "label": "nano 04",
+  "n_atoms": 120,
+  "settings": {
+    "backend": "orb",
+    "model": "default",
+    "fmax": 0.005,
+    "optimizer": "lbfgs",
+    "steps": 400,
+    "device": "cpu",
+    "threads": 8,
+    "cell": "fixed (matches ISIF = 2)",
+    "reference": "WSe2/dft/nanotubes"
+  },
+  "energy_eV": -858.8038940429688,
+  "energy_per_atom_eV": -7.15669911702474,
+  "fmax_eV_per_Ang": 0.004859671927988529,
+  "steps": 20,
+  "converged": true,
+  "max_displacement_nm": 0.027677007161892107,
+  "rms_displacement_nm": 0.026173735018948412,
+  "drift_nm": [
+    1.8403799919205117e-09,
+    -1.6720154686714986e-09,
+    -2.599110503686309e-10
+  ],
+  "atom_order": {
+    "regrouped_by_species": false,
+    "file_index_to_memory_index": null
+  }
+}

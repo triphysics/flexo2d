@@ -1,0 +1,280 @@
+{
+  "calibration": {
+    "against": "nanotubes/ (old sheet, DFT relaxed)",
+    "dropped": [
+      5
+    ],
+    "tubes": [
+      {
+        "chirality": [
+          12,
+          12
+        ],
+        "max_A": 0.011416957176618127,
+        "rms_A": 0.0094866671279723
+      },
+      {
+        "chirality": [
+          13,
+          13
+        ],
+        "max_A": 0.01976946307207237,
+        "rms_A": 0.01600770449998297
+      },
+      {
+        "chirality": [
+          15,
+          15
+        ],
+        "max_A": 0.02094764335795774,
+        "rms_A": 0.016442227257235268
+      },
+      {
+        "chirality": [
+          17,
+          17
+        ],
+        "max_A": 0.04600912813074239,
+        "rms_A": 0.040528317440050254
+      },
+      {
+        "chirality": [
+          20,
+          20
+        ],
+        "max_A": 0.025440347872083265,
+        "rms_A": 0.02037783941925275
+      }
+    ]
+  },
+  "material": "MoS2",
+  "prediction": {
+    "breathing_change_mA": 26.631486813248117,
+    "buckling_change_mA": 0.10404612840149952,
+    "buckling_change_pct": 0.42416169754491007,
+    "floor_A": 0.02056855114889871,
+    "material": "MoS2",
+    "predicted_fractional_change": -0.002872725252389796,
+    "probe_relaxed": [
+      -0.011309498215215515,
+      -0.011277009134100808
+    ],
+    "probe_roll": [
+      -0.007907248655188848,
+      -0.007907248655193
+    ],
+    "ratio": 1.3232791651159652,
+    "signal_A": 0.02721793519195971,
+    "verdict": "resolved"
+  },
+  "settings": {
+    "backend": "orb",
+    "device": "cpu",
+    "fmax": 0.005,
+    "model": "orb_v3_conservative_inf_omat",
+    "optimizer": "lbfgs",
+    "steps": 500,
+    "threads": 1
+  },
+  "sheets": {
+    "new": {
+      "a_Ang": 3.18443288146081,
+      "ci_set": "nanotubes_CI",
+      "poscar": "MoS2/POSCAR",
+      "probe_relaxed": -0.011277009134100808,
+      "probe_roll": -0.007907248655193,
+      "tubes": [
+        {
+          "breathing_mA": 298.28257159526305,
+          "buckling_mA": -33.18312649312149,
+          "chirality": [
+            12,
+            12
+          ],
+          "converged": true,
+          "energy_eV": null,
+          "fmax_eV_per_Ang": null,
+          "max_A": 0.32168982074793046,
+          "radius_nm": 1.053401917866318,
+          "rms_A": 0.30202841012749376,
+          "steps": -1
+        },
+        {
+          "breathing_mA": 277.9911983739349,
+          "buckling_mA": -30.289405702950134,
+          "chirality": [
+            13,
+            13
+          ],
+          "converged": true,
+          "energy_eV": null,
+          "fmax_eV_per_Ang": null,
+          "max_A": 0.29971062637818147,
+          "radius_nm": 1.1411854110218445,
+          "rms_A": 0.2813736242769444,
+          "steps": -1
+        },
+        {
+          "breathing_mA": 243.09959298375705,
+          "buckling_mA": -25.810515920090538,
+          "chirality": [
+            15,
+            15
+          ],
+          "converged": true,
+          "energy_eV": null,
+          "fmax_eV_per_Ang": null,
+          "max_A": 0.262168247925876,
+          "radius_nm": 1.3167523973328974,
+          "rms_A": 0.24594329371614063,
+          "steps": -1
+        },
+        {
+          "breathing_mA": 213.81235585630768,
+          "buckling_mA": -22.51084411271531,
+          "chirality": [
+            17,
+            17
+          ],
+          "converged": true,
+          "energy_eV": null,
+          "fmax_eV_per_Ang": null,
+          "max_A": 0.23098838300063873,
+          "radius_nm": 1.4923193836439506,
+          "rms_A": 0.21628759338541514,
+          "steps": -1
+        },
+        {
+          "breathing_mA": 178.06851902752916,
+          "buckling_mA": -19.024964901741548,
+          "chirality": [
+            20,
+            20
+          ],
+          "converged": true,
+          "energy_eV": null,
+          "fmax_eV_per_Ang": null,
+          "max_A": 0.19320672099952635,
+          "radius_nm": 1.75566986311053,
+          "rms_A": 0.18018418919135032,
+          "steps": -1
+        },
+        {
+          "breathing_mA": 141.82986590514528,
+          "buckling_mA": -15.735824977713975,
+          "chirality": [
+            24,
+            24
+          ],
+          "converged": true,
+          "energy_eV": null,
+          "fmax_eV_per_Ang": null,
+          "max_A": 0.15489869165347114,
+          "radius_nm": 2.106803835732636,
+          "rms_A": 0.1436536989621159,
+          "steps": -1
+        }
+      ]
+    },
+    "old": {
+      "a_Ang": 3.1799999999213835,
+      "ci_set": "nanotubes_CI",
+      "poscar": "MoS2/POSCAR",
+      "probe_relaxed": -0.011309498215215515,
+      "probe_roll": -0.007907248655188848,
+      "tubes": [
+        {
+          "breathing_mA": 317.21783874539136,
+          "buckling_mA": -33.33109229332276,
+          "chirality": [
+            12,
+            12
+          ],
+          "converged": true,
+          "energy_eV": null,
+          "fmax_eV_per_Ang": null,
+          "max_A": 0.3517172218749649,
+          "radius_nm": 1.0519355324561108,
+          "rms_A": 0.32171481393772483,
+          "steps": -1
+        },
+        {
+          "breathing_mA": 298.51442137938847,
+          "buckling_mA": -30.41703670032092,
+          "chirality": [
+            13,
+            13
+          ],
+          "converged": true,
+          "energy_eV": null,
+          "fmax_eV_per_Ang": null,
+          "max_A": 0.33065646088188405,
+          "radius_nm": 1.1395968268274534,
+          "rms_A": 0.3025987106283628,
+          "steps": -1
+        },
+        {
+          "breathing_mA": 266.8941757929346,
+          "buckling_mA": -25.90662916621911,
+          "chirality": [
+            15,
+            15
+          ],
+          "converged": true,
+          "energy_eV": null,
+          "fmax_eV_per_Ang": null,
+          "max_A": 0.2954701960009035,
+          "radius_nm": 1.3149194155701385,
+          "rms_A": 0.2703590780011965,
+          "steps": -1
+        },
+        {
+          "breathing_mA": 240.88630455317607,
+          "buckling_mA": -22.596487714134916,
+          "chirality": [
+            17,
+            17
+          ],
+          "converged": true,
+          "energy_eV": null,
+          "fmax_eV_per_Ang": null,
+          "max_A": 0.26692457654745383,
+          "radius_nm": 1.4902420043128235,
+          "rms_A": 0.24391949373616553,
+          "steps": -1
+        },
+        {
+          "breathing_mA": 209.6493380665902,
+          "buckling_mA": -19.107837106415726,
+          "chirality": [
+            20,
+            20
+          ],
+          "converged": true,
+          "energy_eV": null,
+          "fmax_eV_per_Ang": null,
+          "max_A": 0.23311697806106893,
+          "radius_nm": 1.7532258874268511,
+          "rms_A": 0.21224896159387602,
+          "steps": -1
+        },
+        {
+          "breathing_mA": 179.7109460839451,
+          "buckling_mA": -15.819875898328561,
+          "chirality": [
+            24,
+            24
+          ],
+          "converged": true,
+          "energy_eV": null,
+          "fmax_eV_per_Ang": null,
+          "max_A": 0.2010675380003689,
+          "radius_nm": 2.1038710649122216,
+          "rms_A": 0.18193736291389273,
+          "steps": -1
+        }
+      ]
+    }
+  },
+  "written": "2026-12-14T15:50:49+00:00"
+}
