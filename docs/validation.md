@@ -316,15 +316,35 @@ enough to transport. For h-BN it is, to 0.029 %.
 Graphene was scanned at both cutoffs too, and came back null as well: three
 materials, three nulls.
 
+### The pre-registered test: WSe₂ and SnS₂
+
+Before these two were run, the +9.2 % clamped-ion excess that h-BN and MoS₂
+then shared was used to predict them. The predictions are recorded in
+`PREREGISTERED` in `analyse_dft_sets.py` and recomputed from the published
+table by the test suite, so they could not be adjusted after the fact.
+
+| material | φ^CI predicted from the excess | measured | published (GGA) | error |
+|---|---|---|---|---|
+| WSe₂ | −0.4084 | **−0.3784** | −0.3739 | **+1.2 %** |
+| SnS₂ | +0.1925 multiplicative, +0.1601 directional | **+0.1746** | +0.1763 | **−1.0 %** |
+
+These are six-tube fits to the charge density, in nV·m, with leave-one-out
+spreads of 1.1 % for WSe₂ and 3.5 % for SnS₂. Every prediction made from the
+excess missed by 7 % or more. Both sheets are heteropolar and neither shows
+it, so it does not belong to heteropolar sheets as a class.
+
+The relaxed series of both were seeded from an MLIP, so each has a control:
+the tightest tube relaxed again from the rigid roll. WSe₂'s two tubes agree to
+0.002 Å. SnS₂'s differ by up to 0.020 Å, which lies between the 0.005 Å pass
+mark and the 0.05 Å fail mark. Nearly all of that is a uniform change of
+radius of about 0.2 %, and atoms move at most 0.004 Å around or along the
+tube, so it shows no sign of a 1T′ distortion. A tighter `EDIFFG` would settle
+it.
+
 ### What is not yet run
 
-WSe₂ and SnS₂ are generated and pre-registered; see
-[../TODO.md](../TODO.md). Their predictions are recorded in
-`PREREGISTERED` in `analyse_dft_sets.py` and recomputed from the published
-table by the test suite, so they cannot be adjusted after the fact. Their
-rigid-roll controls on the MLIP seeding are also still to run, and matter
-more there than for h-BN and MoS₂ (both of which passed): a 1T′ distortion in
-SnS₂ is a real structure, so a wrong basin would be a plausible one.
+WSe₂'s relaxed tube `05` has not finished, so its relaxed series has five
+tubes where the clamped-ion one has six.
 
 One cheap calculation is outstanding, and it is primitive-cell work, not
 tubes. The two that stood here with it have both been run -- graphene's

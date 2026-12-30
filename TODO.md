@@ -23,14 +23,14 @@ code should go in a paper.**
 
 ## P0 — validation gates
 
-* **WSe₂ and SnS₂, the pre-registered test.** Generated, not run. The
-  predictions are in `PREREGISTERED` in `analyse_dft_sets.py` and recomputed
-  from the published table by the test suite, so they cannot be adjusted
-  after the fact. SnS₂ is the only material that can separate a
-  multiplicative systematic from a directional one.
-* **Their rigid-roll controls on the MLIP seeding**, which matter more than
-  h-BN's and MoS₂'s did: a 1T′ distortion in SnS₂ is a real structure, so a
-  wrong basin would be a plausible one.
+* **Finish WSe₂'s relaxed tube `05`.** It is the only one of the WSe₂ and SnS₂
+  runs still outstanding. Their clamped-ion sets are finished and agree with
+  the reference to +1.2 % and −1.0 %.
+* **Tighten `EDIFFG` on the SnS₂ and MoS₂ rigid-roll controls.** The seeded
+  and unseeded tubes differ by up to 0.020 Å and 0.013 Å, past the 0.005 Å
+  pass mark and short of the 0.05 Å fail mark. Nearly all of it is a uniform
+  change of radius, the soft breathing mode, rather than a rearrangement.
+  h-BN and WSe₂ agree to 0.002 Å or better.
 * **Re-run the MoS₂ (24,24) tube at `KPOINTS = 1 1 7`.** Cheap. Its relaxed
   run is under-relaxed at the old `1 1 3`, caught independently by its strain
   energy, its log moment and its MLIP displacement.

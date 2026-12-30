@@ -121,15 +121,20 @@ it is for and what it is compared against.
 | h-BN | armchair (n,n) | run |
 | MoS₂ | armchair (n,n) | run |
 | phosphorene | zigzag (n,0) **and** armchair (0,n) — the two differ 6.7× | run |
-| WSe₂, SnS₂ | armchair (n,n) | generated, **not yet run** |
+| WSe₂, SnS₂ | armchair (n,n) | run |
 
-The last row is a pre-registered test, recorded before the runs exist and
-recomputed from the published table by `tests/test_ci_sets.py` so it cannot
-drift: WSe₂ at **−0.4084** nV·m if the heteropolar +9.2 % is a constant
-factor, and SnS₂ at **+0.1925** if the systematic is multiplicative against
-**+0.1601** if it is directional. SnS₂ is the only material that can separate
-those two, because they coincide on every negative φ and its φ^CI is the one
-positive value in the table.
+The last row was a pre-registered test: its predictions were recorded before
+the runs existed, and `tests/test_ci_sets.py` recomputes them from the
+published table so they cannot drift. It refuted them.
+
+| material | φ^CI predicted from the +9.2 % excess | measured | published | error |
+|---|---|---|---|---|
+| WSe₂ | −0.4084 | **−0.3784** | −0.3739 | **+1.2 %** |
+| SnS₂ | +0.1925 multiplicative, +0.1601 directional | **+0.1746** | +0.1763 | **−1.0 %** |
+
+Both materials are heteropolar and neither carries the excess, so it was not
+a property of heteropolar sheets. Both were rolled from their own relaxed
+cells, which fits the explanation above.
 
 ## What is a result here, and what is not
 

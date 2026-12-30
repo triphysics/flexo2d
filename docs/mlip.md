@@ -276,10 +276,14 @@ and then the whole seeded series is void.
 It is written automatically rather than suggested, because a control that has
 to be remembered is a control that does not happen.
 
-**1T-SnS₂ is the case to worry about**, since 1T′ is a real distortion and
+**1T-SnS₂ is the case to worry about**, since 1T′ is a real distortion and a
+wrong basin there would look plausible.
 
-Both controls that have been run -- h-BN and MoS₂ -- passed decisively, and
-1T-SnS₂'s rigid roll carries no sign of a 1T′ dimerization either.
+All four controls have now been run. h-BN and WSe₂ agree with their seeded
+tubes to 0.002 Å or better. MoS₂ and SnS₂ differ by up to 0.013 Å and
+0.020 Å, between the two thresholds. Nearly all of it is a uniform change of
+radius rather than a rearrangement within the wall, so neither shows a second
+basin, but a tighter `EDIFFG` is what would settle it.
 
 ### Two practical notes
 
