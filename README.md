@@ -71,16 +71,6 @@ MoS₂ ×1.093 — 9.2 % and 9.3 % high, agreeing to 0.1 pp while their Born
 charges differ by 2.8×, which looked like a property of the method, and
 specifically of heteropolar sheets, the two materials with Z\* ≠ 0.
 
-**It was the sheets.** Both were rolled from primitive cells sitting
-−0.36 % and −0.14 % below their own relaxed lattice constant. Re-rolling the
-identical six tubes from each material's own relaxed cell — same INCAR, same
-k-mesh, same POTCARs, `a` the only changed variable — moved φ^CI from
-−0.0548 to −0.0498 for h-BN and from −0.3607 to −0.3361 for MoS₂. The
-response is steep: a **+0.358 %** error in `a` cost h-BN **9.2 %** in φ^CI, an
-amplification of ≈26, and MoS₂'s is ≈67. So the first thing to get right
-about a new material is its own equilibrium lattice constant, at your own
-settings — which is what `examples/make_sheet_from_relax.py` is for.
-
 The homopolar/heteropolar split that the +9.2 % seemed to establish does not
 survive: all four materials now straddle the reference. Three candidate
 *error laws* were tested by prediction and all three are dead, which is why
